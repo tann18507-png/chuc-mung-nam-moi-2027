@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chúc Mừng Năm Mới 2027 · Xuân Đinh Mùi 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold-1: #fff3b0;
+      --gold-2: #ffd166;
+      --gold-3: #e09f3e;
+      --crimson-1: #9e0b1c;
+      --crimson-2: #59040e;
+      --glass-bg: rgba(32, 6, 12, 0.62);
+      --glass-border: rgba(255, 214, 102, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #09030c;
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      color: #fff8e7;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    /* Top Title Banner */
+    .top-banner {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      text-align: center;
+      pointer-events: none;
+      width: min(94vw, 760px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .top-banner.hidden-hud {
+      opacity: 0;
+      transform: translate(-50%, -24px);
+    }
+
+    .banner-pill {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 28px 12px;
+      border-radius: 999px;
+      background: radial-gradient(ellipse at top, rgba(130, 12, 28, 0.72), rgba(30, 4, 10, 0.68));
+      border: 1px solid rgba(255, 215, 102, 0.45);
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 240, 180, 0.35);
+      backdrop-filter: blur(10px);
+    }
+
+    .main-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: clamp(1.25rem, 3.3vw, 2.35rem);
+      letter-spacing: 0.06em;
+      line-height: 1.15;
+      background: linear-gradient(180deg, #fff9d6 0%, #ffd56b 45%, #e59824 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(255, 190, 50, 0.55));
+      white-space: nowrap;
+    }
+
+    .sub-title {
+      margin-top: 3px;
+      font-size: clamp(0.72rem, 1.4vw, 0.92rem);
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #ffe8b0;
+      opacity: 0.92;
+    }
+
+    /* Bottom HUD Dock */
+    .hud-dock {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      width: min(96vw, 980px);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .hud-dock.hidden-hud {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 30px);
+    }
+
+    .hud-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 18px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .hud-divider {
+      width: 1px;
+      height: 24px;
+      background: rgba(255, 214, 102, 0.25);
+      align-self: center;
+      margin: 0 4px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(255, 214, 102, 0.28);
+      background: rgba(90, 12, 24, 0.55);
+      color: #fff3d1;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.22s ease;
+    }
+
+    .btn:hover {
+      background: rgba(158, 18, 36, 0.85);
+      border-color: rgba(255, 224, 130, 0.75);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(255, 190, 60, 0.25);
+    }
+
+    .btn.active {
+      background: linear-gradient(135deg, #d41c2c, #8c0a18);
+      border-color: #ffd166;
+      color: #fff9e6;
+      box-shadow: 0 0 16px rgba(255, 200, 70, 0.4);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f4b942, #c97a16);
+      color: #2b060a;
+      font-weight: 700;
+      border-color: #fff0b3;
+    }
+
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #ffd166, #e08d1e);
+      color: #2b060a;
+      box-shadow: 0 0 18px rgba(255, 210, 90, 0.6);
+    }
+
+    /* Restore HUD button when hidden */
+    .restore-hud-btn {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 15;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .restore-hud-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Hint badge */
+    .hint-text {
+      font-size: 0.72rem;
+      color: rgba(255, 235, 190, 0.72);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Lucky Envelope Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: rgba(10, 2, 6, 0.72);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lixi-card {
+      position: relative;
+      width: min(92vw, 420px);
+      border-radius: 24px;
+      padding: 28px 24px 24px;
+      text-align: center;
+      background: radial-gradient(circle at top, #b81224 0%, #6b0612 65%, #42030b 100%);
+      border: 2px solid #ffd166;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(255, 195, 60, 0.35);
+      transform: scale(0.88) translateY(16px);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .lixi-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .lixi-seal {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff0a8, #e69d24);
+      color: #6b0612;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 24px rgba(255, 210, 90, 0.65);
+      border: 2px solid #fff7d1;
+    }
+
+    .lixi-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: #ffd97d;
+      margin-bottom: 10px;
+    }
+
+    .lixi-wish {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #fff5df;
+      margin-bottom: 18px;
+      min-height: 54px;
+    }
+
+    .lixi-lucky-num {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 214, 102, 0.16);
+      border: 1px solid rgba(255, 214, 102, 0.45);
+      color: #ffe394;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .lixi-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    @media (max-width: 640px) {
+      .hud-divider { display: none; }
+      .btn { padding: 6px 10px; font-size: 0.74rem; }
+      .banner-pill { padding: 8px 18px 10px; }
+    }
+  </style>
+
+  <!-- Import Map for Three.js ES Modules -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- Top Golden Calligraphy Banner -->
+  <header class="top-banner" id="topBanner">
+    <div class="banner-pill">
+      <div class="main-title">CHÚC MỪNG NĂM MỚI 2027</div>
+      <div class="sub-title">Xuân Đinh Mùi · An Khang Thịnh Vượng</div>
+    </div>
+  </header>
+
+  <!-- Bottom Interactive HUD -->
+  <nav class="hud-dock" id="hudDock" aria-label="Điều khiển cảnh 3D Tết 2027">
+    <div class="hud-row">
+      <button class="btn active" data-cam="overview">🏮 Toàn cảnh</button>
+      <button class="btn" data-cam="goat">🐐 Cận cảnh Dê Vàng</button>
+      <button class="btn" data-cam="gate">⛩️ Cổng Tết 2027</button>
+      <button class="btn" data-cam="explode">✨ Tách lớp</button>
+      <div class="hud-divider"></div>
+      <button class="btn active" data-mood="night">🌙 Đêm Giao Thừa</button>
+      <button class="btn" data-mood="sunset">🌇 Chiều 30 Tết</button>
+      <button class="btn" data-mood="morning">☀️ Sáng Mùng 1</button>
+    </div>
+    <div class="hud-row">
+      <button class="btn btn-gold" id="btnFireworks">🎆 Bắn Pháo Hoa</button>
+      <button class="btn btn-gold" id="btnLixi">🧧 Nhận Lì Xì</button>
+      <button class="btn" id="btnAudio">🔇 Nhạc Xuân</button>
+      <button class="btn" id="btnHideHud">👁 Ẩn HUD</button>
+    </div>
+    <div class="hint-text">Kéo chuột để xoay · Cuộn để phóng to/nhỏ · Chạm nút để tương tác</div>
+  </nav>
+
+  <!-- Restore HUD Button -->
+  <button class="btn restore-hud-btn" id="btnRestoreHud">👁 Hiện HUD</button>
+
+  <!-- Lucky Envelope Modal -->
+  <div class="modal-backdrop" id="lixiModal" role="dialog" aria-modal="true">
+    <div class="lixi-card">
+      <div class="lixi-seal">2027</div>
+      <h2 class="lixi-heading">Lộc Xuân Đinh Mùi</h2>
+      <p class="lixi-wish" id="lixiWishText"></p>
+      <div class="lixi-lucky-num" id="lixiLuckyNum"></div>
+      <div class="lixi-actions">
+        <button class="btn btn-gold" id="btnNewWish">🧧 Rút Lì Xì Khác</button>
+        <button class="btn" id="btnCloseLixi">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+    // =========================================================================
+    // 1. SCENE, RENDERER, CAMERA & POST-PROCESSING
+    // =========================================================================
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x0c0518, 0.014);
+
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 250);
+    camera.position.set(0, 12.5, 27);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.appendChild(renderer.domElement);
+
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloomPass = new UnrealBloomPass(
+      new THREE.Vector2(window.innerWidth, window.innerHeight),
+      0.72, // strength
+      0.55, // radius
+      0.62  // threshold
+    );
+    composer.addPass(bloomPass);
+    composer.addPass(new OutputPass());
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.maxPolarAngle = Math.PI * 0.485;
+    controls.minDistance = 6;
+    controls.maxDistance = 52;
+    controls.target.set(0, 3.6, 0);
+
+    // =========================================================================
+    // 2. SHARED MATERIALS & CANVAS TEXTURES
+    // =========================================================================
+    const mats = {
+      gold: new THREE.MeshStandardMaterial({
+        color: 0xffc845,
+        metalness: 0.88,
+        roughness: 0.22,
+        emissive: 0x5c3600,
+        emissiveIntensity: 0.35
+      }),
+      brightGold: new THREE.MeshStandardMaterial({
+        color: 0xffe27a,
+        metalness: 0.85,
+        roughness: 0.18,
+        emissive: 0xffae19,
+        emissiveIntensity: 0.85
+      }),
+      redLacquer: new THREE.MeshStandardMaterial({
+        color: 0xa80d1e,
+        metalness: 0.18,
+        roughness: 0.28
+      }),
+      darkRoof: new THREE.MeshStandardMaterial({
+        color: 0x5c0c14,
+        metalness: 0.22,
+        roughness: 0.48
+      }),
+      stone: new THREE.MeshStandardMaterial({
+        color: 0x4a434a,
+        metalness: 0.1,
+        roughness: 0.78
+      }),
+      lightStone: new THREE.MeshStandardMaterial({
+        color: 0x7d7276,
+        metalness: 0.1,
+        roughness: 0.65
+      }),
+      wood: new THREE.MeshStandardMaterial({
+        color: 0x4a2511,
+        metalness: 0.05,
+        roughness: 0.82
+      }),
+      lanternGlow: new THREE.MeshStandardMaterial({
+        color: 0xff2a2a,
+        emissive: 0xff4518,
+        emissiveIntensity: 1.8,
+        roughness: 0.35
+      }),
+      maiFlower: new THREE.MeshStandardMaterial({
+        color: 0xffd700,
+        emissive: 0xffb700,
+        emissiveIntensity: 0.65,
+        roughness: 0.4
+      }),
+      daoFlower: new THREE.MeshStandardMaterial({
+        color: 0xff85b3,
+        emissive: 0xff4d88,
+        emissiveIntensity: 0.55,
+        roughness: 0.4
+      }),
+      greenLeaf: new THREE.MeshStandardMaterial({
+        color: 0x2a7a3b,
+        roughness: 0.6
+      })
+    };
+
+    // Helper: Create high-res plaque texture "CHÚC MỪNG NĂM MỚI 2027"
+    function createPlaqueTexture() {
+      const c = document.createElement('canvas');
+      c.width = 1024;
+      c.height = 256;
+      const ctx = c.getContext('2d');
+
+      // Deep crimson lacquer gradient
+      const bg = ctx.createLinearGradient(0, 0, 0, 256);
+      bg.addColorStop(0, '#8a0816');
+      bg.addColorStop(0.5, '#5e040e');
+      bg.addColorStop(1, '#3d0208');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 1024, 256);
+
+      // Ornate double gold border
+      ctx.strokeStyle = '#ffd166';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(14, 14, 996, 228);
+      ctx.strokeStyle = '#fff0b3';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(28, 28, 968, 200);
+
+      // Corner ornaments
+      const corners = [[42, 42], [982, 42], [42, 214], [982, 214]];
+      ctx.fillStyle = '#ffd166';
+      corners.forEach(([x, y]) => {
+        ctx.beginPath();
+        ctx.arc(x, y, 8, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Glowing gold text
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.shadowColor = 'rgba(255, 195, 50, 0.9)';
+      ctx.shadowBlur = 18;
+      const textGrad = ctx.createLinearGradient(0, 60, 0, 195);
+      textGrad.addColorStop(0, '#fff9d6');
+      textGrad.addColorStop(0.5, '#ffd166');
+      textGrad.addColorStop(1, '#e69820');
+      ctx.fillStyle = textGrad;
+      ctx.font = 'bold 62px "Playfair Display", Georgia, serif';
+      ctx.fillText('CHÚC MỪNG NĂM MỚI 2027', 512, 132);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    // Helper: Create vertical Vietnamese couplet texture (Câu Đối Đỏ)
+    function createCoupletTexture(words) {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 1024;
+      const ctx = c.getContext('2d');
+
+      const bg = ctx.createLinearGradient(0, 0, 256, 1024);
+      bg.addColorStop(0, '#b50d1e');
+      bg.addColorStop(1, '#6e0510');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 256, 1024);
+
+      ctx.strokeStyle = '#ffd166';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(14, 14, 228, 996);
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#ffe58f';
+      ctx.shadowColor = 'rgba(255, 200, 60, 0.8)';
+      ctx.shadowBlur = 12;
+      ctx.font = 'bold 58px "Playfair Display", Georgia, serif';
+
+      const step = 840 / words.length;
+      words.forEach((word, i) => {
+        ctx.fillText(word, 128, 120 + step * i + step * 0.45);
+      });
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    // Helper: Create courtyard floor mandala texture
+    function createCourtyardFloorTexture() {
+      const c = document.createElement('canvas');
+      c.width = 1024;
+      c.height = 1024;
+      const ctx = c.getContext('2d');
+
+      const grad = ctx.createRadialGradient(512, 512, 40, 512, 512, 512);
+      grad.addColorStop(0, '#9e0e1e');
+      grad.addColorStop(0.55, '#690914');
+      grad.addColorStop(1, '#3b070e');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1024, 1024);
+
+      // Golden concentric rings
+      ctx.strokeStyle = 'rgba(255, 210, 95, 0.75)';
+      [130, 260, 390, 460, 490].forEach((r, idx) => {
+        ctx.lineWidth = idx === 3 ? 8 : 4;
+        ctx.beginPath();
+        ctx.arc(512, 512, r, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+
+      // Radial lotus spokes
+      for (let i = 0; i < 16; i++) {
+        const a = (i / 16) * Math.PI * 2;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(512 + Math.cos(a) * 130, 512 + Math.sin(a) * 130);
+        ctx.lineTo(512 + Math.cos(a) * 460, 512 + Math.sin(a) * 460);
+        ctx.stroke();
+      }
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    // =========================================================================
+    // 3. SKY DOME, LIGHTING, STARS & MOON
+    // =========================================================================
+    const skyUniforms = {
+      topColor: { value: new THREE.Color(0x060314) },
+      horizonColor: { value: new THREE.Color(0x280d2e) },
+      bottomColor: { value: new THREE.Color(0x090412) }
+    };
+
+    const skyMat = new THREE.ShaderMaterial({
+      uniforms: skyUniforms,
+      side: THREE.BackSide,
+      depthWrite: false,
+      vertexShader: `
+        varying vec3 vWorldPos;
+        void main() {
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vWorldPos = wp.xyz;
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 topColor;
+        uniform vec3 horizonColor;
+        uniform vec3 bottomColor;
+        varying vec3 vWorldPos;
+        void main() {
+          float h = normalize(vWorldPos).y;
+          vec3 col = h >= 0.0
+            ? mix(horizonColor, topColor, pow(h, 0.55))
+            : mix(horizonColor, bottomColor, pow(-h, 0.5));
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `
+    });
+    scene.add(new THREE.Mesh(new THREE.SphereGeometry(120, 32, 24), skyMat));
+
+    // Lighting
+    const hemiLight = new THREE.HemisphereLight(0xffd7a8, 0x26122c, 0.75);
+    scene.add(hemiLight);
+
+    const dirLight = new THREE.DirectionalLight(0xffe1b0, 1.55);
+    dirLight.position.set(14, 22, 16);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.set(2048, 2048);
+    dirLight.shadow.camera.near = 2;
+    dirLight.shadow.camera.far = 65;
+    const d = 20;
+    dirLight.shadow.camera.left = -d;
+    dirLight.shadow.camera.right = d;
+    dirLight.shadow.camera.top = d;
+    dirLight.shadow.camera.bottom = -d;
+    scene.add(dirLight);
+
+    const centerPointLight = new THREE.PointLight(0xffb84d, 3.2, 22);
+    centerPointLight.position.set(0, 5.5, 0);
+    scene.add(centerPointLight);
+
+    const gateLight = new THREE.PointLight(0xff6b35, 3.0, 18);
+    gateLight.position.set(0, 6.2, -5.8);
+    scene.add(gateLight);
+
+    // Starfield
+    const starCount = 700;
+    const starPos = new Float32Array(starCount * 3);
+    for (let i = 0; i < starCount; i++) {
+      const r = 65 + Math.random() * 40;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(0.12 + Math.random() * 0.88);
+      starPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+      starPos[i * 3 + 1] = r * Math.cos(phi);
+      starPos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+    }
+    const starGeo = new THREE.BufferGeometry();
+    starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+    const starMat = new THREE.PointsMaterial({ color: 0xfff3cc, size: 0.45, transparent: true, opacity: 0.9 });
+    const starField = new THREE.Points(starGeo, starMat);
+    scene.add(starField);
+
+    // Glowing Full Moon
+    const moon = new THREE.Mesh(
+      new THREE.SphereGeometry(3.2, 32, 32),
+      new THREE.MeshBasicMaterial({ color: 0xfff0c2 })
+    );
+    moon.position.set(-24, 24, -46);
+    scene.add(moon);
+
+    // =========================================================================
+    // 4. DIORAMA LAYER GROUPS (FOR SMOOTH EXPLODE / TÁCH LỚP MODE)
+    // =========================================================================
+    const layers = {
+      water: new THREE.Group(),
+      courtyard: new THREE.Group(),
+      gate: new THREE.Group(),
+      goat: new THREE.Group(),
+      trees: new THREE.Group(),
+      table: new THREE.Group()
+    };
+    Object.values(layers).forEach(g => scene.add(g));
+
+    // =========================================================================
+    // 5. WATER MOAT & FLOATING LOTUS LANTERNS (ĐÈN HOA ĐĂNG)
+    // =========================================================================
+    const waterMesh = new THREE.Mesh(
+      new THREE.CircleGeometry(46, 64),
+      new THREE.MeshStandardMaterial({
+        color: 0x0b1629,
+        metalness: 0.82,
+        roughness: 0.14
+      })
+    );
+    waterMesh.rotation.x = -Math.PI / 2;
+    waterMesh.position.y = -0.35;
+    waterMesh.receiveShadow = true;
+    layers.water.add(waterMesh);
+
+    const lotusLanterns = [];
+    const lotusPetalMat = new THREE.MeshStandardMaterial({
+      color: 0xff7aa8,
+      emissive: 0xff3b7f,
+      emissiveIntensity: 0.9,
+      roughness: 0.35
+    });
+    const lotusCoreMat = new THREE.MeshBasicMaterial({ color: 0xffe88a });
+
+    for (let i = 0; i < 18; i++) {
+      const g = new THREE.Group();
+      const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.45, 0.05, 12), mats.greenLeaf);
+      g.add(pad);
+
+      for (let p = 0; p < 6; p++) {
+        const a = (p / 6) * Math.PI * 2;
+        const petal = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.34, 5), lotusPetalMat);
+        petal.position.set(Math.cos(a) * 0.2, 0.14, Math.sin(a) * 0.2);
+        petal.rotation.z = -Math.cos(a) * 0.55;
+        petal.rotation.x = Math.sin(a) * 0.55;
+        g.add(petal);
+      }
+      const flame = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 8), lotusCoreMat);
+      flame.position.y = 0.18;
+      g.add(flame);
+
+      const angle = (i / 18) * Math.PI * 2;
+      const radius = 12.2 + (i % 3) * 2.1;
+      g.position.set(Math.cos(angle) * radius, -0.3, Math.sin(angle) * radius);
+      layers.water.add(g);
+      lotusLanterns.push({ mesh: g, angle, radius, speed: 0.06 + (i % 4) * 0.015, phase: i * 0.9 });
+    }
+
+    // =========================================================================
+    // 6. OCTAGONAL COURTYARD (SÂN ĐÌNH BÁT GIÁC)
+    // =========================================================================
+    const baseStep1 = new THREE.Mesh(new THREE.CylinderGeometry(10.8, 11.4, 0.55, 8), mats.stone);
+    baseStep1.position.y = -0.15;
+    baseStep1.receiveShadow = true;
+    layers.courtyard.add(baseStep1);
+
+    const baseStep2 = new THREE.Mesh(new THREE.CylinderGeometry(9.8, 10.2, 0.35, 8), mats.lightStone);
+    baseStep2.position.y = 0.28;
+    baseStep2.receiveShadow = true;
+    layers.courtyard.add(baseStep2);
+
+    const floorTop = new THREE.Mesh(
+      new THREE.CylinderGeometry(9.35, 9.35, 0.08, 8),
+      new THREE.MeshStandardMaterial({
+        map: createCourtyardFloorTexture(),
+        roughness: 0.35,
+        metalness: 0.22
+      })
+    );
+    floorTop.position.y = 0.48;
+    floorTop.receiveShadow = true;
+    layers.courtyard.add(floorTop);
+
+    // Corner stone posts with glowing golden orbs
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
+      const px = Math.cos(a) * 9.35;
+      const pz = Math.sin(a) * 9.35;
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.45, 1.35, 0.45), mats.lightStone);
+      post.position.set(px, 1.1, pz);
+      post.castShadow = true;
+      layers.courtyard.add(post);
+
+      const orb = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 16), mats.brightGold);
+      orb.position.set(px, 1.92, pz);
+      layers.courtyard.add(orb);
+    }
+
+    // =========================================================================
+    // 7. ORNATE 3-TIER TẾT GATE (CỔNG TAM QUAN + CHÚC MỪNG NĂM MỚI 2027)
+    // =========================================================================
+    const gateGroup = new THREE.Group();
+    gateGroup.position.set(0, 0.5, -5.8);
+    layers.gate.add(gateGroup);
+
+    // 4 Red Lacquer Pillars
+    const pillarXs = [-5.2, -2.8, 2.8, 5.2];
+    pillarXs.forEach((x, idx) => {
+      const h = (idx === 1 || idx === 2) ? 6.2 : 4.7;
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.5, 0.55, 12), mats.lightStone);
+      base.position.set(x, 0.27, 0);
+      gateGroup.add(base);
+
+      const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, h, 16), mats.redLacquer);
+      pillar.position.set(x, 0.55 + h / 2, 0);
+      pillar.castShadow = true;
+      gateGroup.add(pillar);
+
+      const goldRing = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.06, 8, 16), mats.gold);
+      goldRing.rotation.x = Math.PI / 2;
+      goldRing.position.set(x, 0.65, 0);
+      gateGroup.add(goldRing);
+    });
+
+    // Helper: Build curved Vietnamese roof tier
+    function buildRoofTier(width, depth, y, height) {
+      const g = new THREE.Group();
+      g.position.y = y;
+
+      const roof = new THREE.Mesh(new THREE.BoxGeometry(width, height, depth), mats.darkRoof);
+      roof.castShadow = true;
+      g.add(roof);
+
+      const ridge = new THREE.Mesh(new THREE.BoxGeometry(width + 0.5, 0.16, 0.3), mats.gold);
+      ridge.position.y = height / 2 + 0.08;
+      g.add(ridge);
+
+      // Curved upturned golden eaves at both ends
+      [-1, 1].forEach(dir => {
+        const eave = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.95, 6), mats.gold);
+        eave.position.set(dir * (width / 2 + 0.25), height / 2 + 0.25, 0);
+        eave.rotation.z = -dir * 0.85;
+        g.add(eave);
+      });
+
+      const trim = new THREE.Mesh(new THREE.BoxGeometry(width + 0.18, 0.12, depth + 0.18), mats.gold);
+      trim.position.y = -height / 2;
+      g.add(trim);
+      return g;
+    }
+
+    // Center 2-tier roof + side roofs
+    gateGroup.add(buildRoofTier(7.2, 2.2, 6.9, 0.55));
+    gateGroup.add(buildRoofTier(5.2, 1.7, 7.85, 0.5));
+    const leftRoof = buildRoofTier(3.0, 1.8, 5.4, 0.45);
+    leftRoof.position.x = -4.2;
+    gateGroup.add(leftRoof);
+    const rightRoof = buildRoofTier(3.0, 1.8, 5.4, 0.45);
+    rightRoof.position.x = 4.2;
+    gateGroup.add(rightRoof);
+
+    // Golden finial pearl on top of the gate
+    const finial = new THREE.Mesh(new THREE.OctahedronGeometry(0.42, 1), mats.brightGold);
+    finial.position.set(0, 8.65, 0);
+    gateGroup.add(finial);
+
+    // Main Glowing Plaque: "CHÚC MỪNG NĂM MỚI 2027"
+    const plaqueTex = createPlaqueTexture();
+    const plaqueFrame = new THREE.Mesh(new THREE.BoxGeometry(5.5, 1.38, 0.22), mats.gold);
+    plaqueFrame.position.set(0, 5.75, 0.28);
+    gateGroup.add(plaqueFrame);
+
+    const plaqueFace = new THREE.Mesh(
+      new THREE.PlaneGeometry(5.25, 1.18),
+      new THREE.MeshBasicMaterial({ map: plaqueTex })
+    );
+    plaqueFace.position.set(0, 5.75, 0.41);
+    gateGroup.add(plaqueFace);
+
+    // Vertical Vietnamese Couplets (Câu Đối Đỏ) on the two main pillars
+    const leftCoupletTex = createCoupletTexture(['AN', 'KHANG', 'THỊNH', 'VƯỢNG']);
+    const rightCoupletTex = createCoupletTexture(['VẠN', 'SỰ', 'NHƯ', 'Ý']);
+
+    const leftCouplet = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.68, 3.1),
+      new THREE.MeshBasicMaterial({ map: leftCoupletTex })
+    );
+    leftCouplet.position.set(-2.8, 3.1, 0.36);
+    gateGroup.add(leftCouplet);
+
+    const rightCouplet = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.68, 3.1),
+      new THREE.MeshBasicMaterial({ map: rightCoupletTex })
+    );
+    rightCouplet.position.set(2.8, 3.1, 0.36);
+    gateGroup.add(rightCouplet);
+
+    // Hanging Swaying Red Lanterns on the Gate
+    const swayingLanterns = [];
+    function createHangingLantern(x, y, z) {
+      const pivot = new THREE.Group();
+      pivot.position.set(x, y, z);
+
+      const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.65, 6), mats.gold);
+      cord.position.y = -0.32;
+      pivot.add(cord);
+
+      const body = new THREE.Mesh(new THREE.SphereGeometry(0.36, 16, 12), mats.lanternGlow);
+      body.scale.set(1, 1.25, 1);
+      body.position.y = -0.95;
+      pivot.add(body);
+
+      const capTop = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 0.1, 12), mats.gold);
+      capTop.position.y = -0.52;
+      pivot.add(capTop);
+
+      const capBot = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.16, 0.1, 12), mats.gold);
+      capBot.position.y = -1.38;
+      pivot.add(capBot);
+
+      const tassel = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.06, 0.45, 6), mats.gold);
+      tassel.position.y = -1.65;
+      pivot.add(tassel);
+
+      gateGroup.add(pivot);
+      swayingLanterns.push({ pivot, phase: Math.random() * Math.PI * 2 });
+    }
+
+    createHangingLantern(-5.2, 5.15, 0.55);
+    createHangingLantern(-1.6, 6.6, 0.6);
+    createHangingLantern(1.6, 6.6, 0.6);
+    createHangingLantern(5.2, 5.15, 0.55);
+
+    // =========================================================================
+    // 8. CENTERPIECE: GOLDEN GOAT (LINH VẬT DÊ VÀNG 2027) ON LOTUS PEDESTAL
+    // =========================================================================
+    const pedestalGroup = new THREE.Group();
+    pedestalGroup.position.set(0, 0.52, -0.3);
+    layers.goat.add(pedestalGroup);
+
+    // Multi-tier red & gold pedestal
+    const ped1 = new THREE.Mesh(new THREE.CylinderGeometry(2.35, 2.65, 0.45, 16), mats.redLacquer);
+    ped1.position.y = 0.22;
+    ped1.castShadow = true;
+    pedestalGroup.add(ped1);
+
+    const pedTrim1 = new THREE.Mesh(new THREE.TorusGeometry(2.38, 0.07, 8, 32), mats.gold);
+    pedTrim1.rotation.x = Math.PI / 2;
+    pedTrim1.position.y = 0.44;
+    pedestalGroup.add(pedTrim1);
+
+    const ped2 = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 2.0, 0.45, 16), mats.redLacquer);
+    ped2.position.y = 0.66;
+    pedestalGroup.add(ped2);
+
+    // Glowing golden lotus petals around pedestal
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      const petal = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.72, 6), mats.gold);
+      petal.position.set(Math.cos(a) * 1.85, 0.78, Math.sin(a) * 1.85);
+      petal.rotation.z = -Math.cos(a) * 0.55;
+      petal.rotation.x = Math.sin(a) * 0.55;
+      pedestalGroup.add(petal);
+    }
+
+    // Sculpted Golden Goat 2027
+    const goatStatue = new THREE.Group();
+    goatStatue.position.y = 0.92;
+    pedestalGroup.add(goatStatue);
+
+    // Body
+    const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.62, 1.15, 10, 20), mats.gold);
+    torso.rotation.z = Math.PI / 2;
+    torso.position.set(0, 1.25, 0);
+    torso.castShadow = true;
+    goatStatue.add(torso);
+
+    // Festive red silk sash around the goat's body
+    const sash = new THREE.Mesh(new THREE.TorusGeometry(0.64, 0.09, 10, 24), mats.redLacquer);
+    sash.rotation.y = Math.PI / 2;
+    sash.position.set(0.05, 1.25, 0);
+    goatStatue.add(sash);
+
+    // Arched Neck
+    const neck = new THREE.Mesh(new THREE.CapsuleGeometry(0.32, 0.75, 8, 16), mats.gold);
+    neck.position.set(0.75, 1.82, 0);
+    neck.rotation.z = -0.45;
+    neck.castShadow = true;
+    goatStatue.add(neck);
+
+    // Regal Head & Snout
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.38, 16, 16), mats.gold);
+    head.scale.set(1.25, 0.95, 0.88);
+    head.position.set(1.12, 2.28, 0);
+    head.castShadow = true;
+    goatStatue.add(head);
+
+    // Goat Beard
+    const beard = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.45, 8), mats.brightGold);
+    beard.position.set(1.32, 1.92, 0);
+    beard.rotation.z = 0.3;
+    goatStatue.add(beard);
+
+    // Curved Golden Horns (left & right)
+    [-1, 1].forEach(side => {
+      const horn = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.075, 10, 20, Math.PI * 0.92), mats.brightGold);
+      horn.position.set(0.95, 2.55, side * 0.22);
+      horn.rotation.y = side * 0.25;
+      horn.rotation.z = 0.65;
+      goatStatue.add(horn);
+
+      const ear = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.3, 6), mats.gold);
+      ear.position.set(1.0, 2.35, side * 0.34);
+      ear.rotation.x = side * 1.1;
+      goatStatue.add(ear);
+    });
+
+    // 4 Legs
+    const legCoords = [[0.58, 0.28], [0.58, -0.28], [-0.58, 0.28], [-0.58, -0.28]];
+    legCoords.forEach(([lx, lz]) => {
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.11, 1.15, 10), mats.gold);
+      leg.position.set(lx, 0.58, lz);
+      leg.castShadow = true;
+      goatStatue.add(leg);
+    });
+
+    // Tail
+    const tail = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.36, 8), mats.brightGold);
+    tail.position.set(-0.98, 1.48, 0);
+    tail.rotation.z = 0.7;
+    goatStatue.add(tail);
+
+    // Rotating Sacred Golden Halo Ring behind the Goat
+    const haloRing = new THREE.Mesh(new THREE.TorusGeometry(2.15, 0.055, 12, 64), mats.brightGold);
+    haloRing.position.set(0, 2.45, -0.8);
+    pedestalGroup.add(haloRing);
+
+    const haloInner = new THREE.Mesh(new THREE.TorusGeometry(1.85, 0.03, 8, 48), mats.gold);
+    haloInner.position.set(0, 2.45, -0.8);
+    pedestalGroup.add(haloInner);
+
+    // =========================================================================
+    // 9. LUSH CÂY HOA MAI (LEFT) & CÂY HOA ĐÀO (RIGHT) + HANGING LÌ XÌ
+    // =========================================================================
+    function createBlossomTree(x, z, flowerMat, flipX = 1) {
+      const tree = new THREE.Group();
+      tree.position.set(x, 0.52, z);
+
+      // Ceramic Pot
+      const pot = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 0.78, 1.0, 12), mats.redLacquer);
+      pot.position.y = 0.5;
+      pot.castShadow = true;
+      tree.add(pot);
+
+      const potRim = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.08, 8, 24), mats.gold);
+      potRim.rotation.x = Math.PI / 2;
+      potRim.position.y = 1.0;
+      tree.add(potRim);
+
+      // Curved Trunk
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.28, 3.2, 10), mats.wood);
+      trunk.position.set(0, 2.3, 0);
+      trunk.rotation.z = -0.15 * flipX;
+      trunk.castShadow = true;
+      tree.add(trunk);
+
+      // Branches & Dense Flower Clusters
+      const branchDefs = [
+        { pos: [0.65 * flipX, 3.6, 0.25], rot: [0.2, 0, -0.65 * flipX], len: 2.1, r: 0.95 },
+        { pos: [-0.55 * flipX, 3.9, -0.2], rot: [-0.25, 0, 0.55 * flipX], len: 1.9, r: 0.9 },
+        { pos: [0.15 * flipX, 4.4, 0.55], rot: [0.55, 0, -0.15 * flipX], len: 1.7, r: 0.85 },
+        { pos: [0.05 * flipX, 4.7, -0.45], rot: [-0.45, 0, 0.1 * flipX], len: 1.6, r: 0.88 },
+        { pos: [0.95 * flipX, 4.5, -0.1], rot: [0.1, 0, -0.45 * flipX], len: 1.5, r: 0.8 }
+      ];
+
+      branchDefs.forEach((b, idx) => {
+        const limb = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.12, b.len, 8), mats.wood);
+        limb.position.set(...b.pos);
+        limb.rotation.set(...b.rot);
+        tree.add(limb);
+
+        // Cluster of glowing blossoms
+        for (let f = 0; f < 18; f++) {
+          const a1 = Math.random() * Math.PI * 2;
+          const a2 = Math.random() * Math.PI;
+          const dist = 0.25 + Math.random() * b.r;
+          const blossom = new THREE.Mesh(new THREE.DodecahedronGeometry(0.14 + Math.random() * 0.08, 0), flowerMat);
+          blossom.position.set(
+            b.pos[0] + Math.sin(a2) * Math.cos(a1) * dist,
+            b.pos[1] + 0.45 + Math.cos(a2) * dist * 0.75,
+            b.pos[2] + Math.sin(a2) * Math.sin(a1) * dist
+          );
+          tree.add(blossom);
+        }
+
+        // Hanging red lucky envelope (Bao Lì Xì)
+        if (idx < 4) {
+          const env = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.28, 0.04), mats.redLacquer);
+          env.position.set(b.pos[0] * 1.15, b.pos[1] - 0.15, b.pos[2]);
+          const envGold = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.09, 0.05), mats.brightGold);
+          env.add(envGold);
+          tree.add(env);
+        }
+      });
+
+      layers.trees.add(tree);
+    }
+
+    createBlossomTree(-5.6, -0.8, mats.maiFlower, 1);  // Cây Hoa Mai Vàng (Trái)
+    createBlossomTree(5.6, -0.8, mats.daoFlower, -1);  // Cây Hoa Đào Hồng (Phải)
+
+    // =========================================================================
+    // 10. FESTIVE TẾT TABLE (BÀN TRÀ: BÁNH CHƯNG, DƯA HẤU, MÂM NGŨ QUẢ)
+    // =========================================================================
+    const tableGroup = new THREE.Group();
+    tableGroup.position.set(0, 0.52, 4.4);
+    layers.table.add(tableGroup);
+
+    const tableTop = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.7, 0.14, 24), mats.wood);
+    tableTop.position.y = 0.78;
+    tableTop.castShadow = true;
+    tableGroup.add(tableTop);
+
+    const tableRim = new THREE.Mesh(new THREE.TorusGeometry(1.7, 0.04, 8, 32), mats.gold);
+    tableRim.rotation.x = Math.PI / 2;
+    tableRim.position.y = 0.82;
+    tableGroup.add(tableRim);
+
+    for (let i = 0; i < 4; i++) {
+      const a = (i / 4) * Math.PI * 2 + Math.PI / 4;
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.07, 0.78, 8), mats.wood);
+      leg.position.set(Math.cos(a) * 1.15, 0.39, Math.sin(a) * 1.15);
+      tableGroup.add(leg);
+    }
+
+    // Bánh Chưng (Square green leaf cake + gold bamboo strings)
+    const banhChung = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.24, 0.68), mats.greenLeaf);
+    banhChung.position.set(-0.62, 0.97, 0.15);
+    tableGroup.add(banhChung);
+    const str1 = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.26, 0.05), mats.gold);
+    const str2 = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.26, 0.7), mats.gold);
+    banhChung.add(str1, str2);
+
+    // Dưa Hấu (Watermelon)
+    const melon = new THREE.Mesh(
+      new THREE.SphereGeometry(0.36, 16, 16),
+      new THREE.MeshStandardMaterial({ color: 0x1b662d, roughness: 0.4 })
+    );
+    melon.scale.set(1, 0.92, 1.12);
+    melon.position.set(0.68, 1.16, 0.22);
+    tableGroup.add(melon);
+
+    // Golden Teapot
+    const teapot = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 16), mats.gold);
+    teapot.position.set(0, 1.08, -0.55);
+    tableGroup.add(teapot);
+
+    // Red Lucky Envelopes on table
+    for (let i = 0; i < 3; i++) {
+      const lixi = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.03, 0.42), mats.redLacquer);
+      lixi.position.set(-0.1 + i * 0.22, 0.87 + i * 0.015, 0.65);
+      lixi.rotation.y = (i - 1) * 0.35;
+      tableGroup.add(lixi);
+    }
+
+    // =========================================================================
+    // 11. FLOATING SKY LANTERNS (ĐÈN TRỜI) & DRIFTING PETALS
+    // =========================================================================
+    const skyLanterns = [];
+    const skyLanternMat = new THREE.MeshStandardMaterial({
+      color: 0xffa64d,
+      emissive: 0xff6a1a,
+      emissiveIntensity: 1.7,
+      roughness: 0.4
+    });
+
+    for (let i = 0; i < 36; i++) {
+      const lantern = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.16, 0.48, 8), skyLanternMat);
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 10 + Math.random() * 28;
+      lantern.position.set(Math.cos(angle) * dist, 2 + Math.random() * 24, Math.sin(angle) * dist);
+      scene.add(lantern);
+      skyLanterns.push({
+        mesh: lantern,
+        speed: 0.4 + Math.random() * 0.55,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+
+    // Falling Mai (yellow) & Đào (pink) Petals
+    const petalCount = 320;
+    const petalPos = new Float32Array(petalCount * 3);
+    const petalColors = new Float32Array(petalCount * 3);
+    const petalVel = [];
+    const cMai = new THREE.Color(0xffd700);
+    const cDao = new THREE.Color(0xff85b3);
+
+    for (let i = 0; i < petalCount; i++) {
+      petalPos[i * 3] = (Math.random() - 0.5) * 20;
+      petalPos[i * 3 + 1] = 1 + Math.random() * 11;
+      petalPos[i * 3 + 2] = (Math.random() - 0.5) * 18;
+      const col = i % 2 === 0 ? cMai : cDao;
+      petalColors[i * 3] = col.r;
+      petalColors[i * 3 + 1] = col.g;
+      petalColors[i * 3 + 2] = col.b;
+      petalVel.push({
+        y: 0.45 + Math.random() * 0.5,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+
+    const petalGeo = new THREE.BufferGeometry();
+    petalGeo.setAttribute('position', new THREE.BufferAttribute(petalPos, 3));
+    petalGeo.setAttribute('color', new THREE.BufferAttribute(petalColors, 3));
+    const petalMat = new THREE.PointsMaterial({
+      size: 0.2,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.92
+    });
+    const petals = new THREE.Points(petalGeo, petalMat);
+    scene.add(petals);
+
+    // =========================================================================
+    // 12. SPECTACULAR 3D FIREWORKS SYSTEM
+    // =========================================================================
+    const fireworks = [];
+    const fwPalette = [0xffd166, 0xff3b5c, 0x4cc9f0, 0xff70a6, 0x80ed99, 0xff9f1c];
+
+    function launchFirework(x, y, z) {
+      const count = 95;
+      const positions = new Float32Array(count * 3);
+      const velocities = [];
+      const color = new THREE.Color(fwPalette[Math.floor(Math.random() * fwPalette.length)]);
+
+      for (let i = 0; i < count; i++) {
+        positions[i * 3] = x;
+        positions[i * 3 + 1] = y;
+        positions[i * 3 + 2] = z;
+
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+        const speed = 3.5 + Math.random() * 5.5;
+        velocities.push(new THREE.Vector3(
+          Math.sin(phi) * Math.cos(theta) * speed,
+          Math.cos(phi) * speed,
+          Math.sin(phi) * Math.sin(theta) * speed
+        ));
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const mat = new THREE.PointsMaterial({
+        color,
+        size: 0.34,
+        transparent: true,
+        opacity: 1,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+
+      const pts = new THREE.Points(geo, mat);
+      scene.add(pts);
+      fireworks.push({ pts, velocities, life: 1.0 });
+      playFireworkSound();
+    }
+
+    function launchSalvo(count = 5) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          launchFirework(
+            (Math.random() - 0.5) * 22,
+            11 + Math.random() * 8,
+            -8 - Math.random() * 14
+          );
+        }, i * 240);
+      }
+    }
+
+    // =========================================================================
+    // 13. WEB AUDIO API (VIETNAMESE PENTATONIC SPRING MELODY + FIREWORK POP)
+    // =========================================================================
+    let audioCtx = null;
+    let musicPlaying = false;
+    let melodyTimer = null;
+    const pentatonic = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5]; // C5 D5 E5 G5 A5 C6
+    const melodySeq = [0, 2, 3, 4, 3, 2, 1, 2, 3, 5, 4, 3, 2, 0, 1, 2];
+    let noteIdx = 0;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playSpringNote(freq) {
+      if (!audioCtx || !musicPlaying) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.075, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.72);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.75);
+    }
+
+    function playFireworkSound() {
+      if (!audioCtx || !musicPlaying) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(160, now);
+      osc.frequency.exponentialRampToValueAtTime(38, now + 0.25);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.3);
+    }
+
+    function toggleMusic() {
+      const btn = document.getElementById('btnAudio');
+      musicPlaying = !musicPlaying;
+      if (musicPlaying) {
+        ensureAudio();
+        btn.textContent = '🔊 Nhạc Xuân';
+        btn.classList.add('active');
+        melodyTimer = setInterval(() => {
+          playSpringNote(pentatonic[melodySeq[noteIdx % melodySeq.length]]);
+          noteIdx++;
+        }, 480);
+      } else {
+        btn.textContent = '🔇 Nhạc Xuân';
+        btn.classList.remove('active');
+        clearInterval(melodyTimer);
+      }
+    }
+
+    // =========================================================================
+    // 14. INTERACTIVE CAMERA, MOODS, EXPLODE MODE & LÌ XÌ MODAL
+    // =========================================================================
+    const camPresets = {
+      overview: { pos: new THREE.Vector3(0, 12.5, 27), target: new THREE.Vector3(0, 3.6, 0) },
+      goat:     { pos: new THREE.Vector3(4.8, 4.6, 6.2), target: new THREE.Vector3(0, 2.8, -0.3) },
+      gate:     { pos: new THREE.Vector3(0, 6.2, 8.8), target: new THREE.Vector3(0, 5.2, -5.8) },
+      explode:  { pos: new THREE.Vector3(16, 15, 24), target: new THREE.Vector3(0, 4.5, 0) }
+    };
+
+    let targetCamPos = null;
+    let targetLookAt = null;
+    let explodeTarget = 0;
+    let explodeFactor = 0;
+    let currentMood = 'night';
+
+    const moods = {
+      night: {
+        top: 0x060314, horizon: 0x280d2e, bottom: 0x090412,
+        fog: 0x0c0518, hemi: 0.72, dir: 1.45, bloom: 0.74, stars: 0.92
+      },
+      sunset: {
+        top: 0x2b1038, horizon: 0xc94b28, bottom: 0x240b12,
+        fog: 0x3b171c, hemi: 1.05, dir: 1.9, bloom: 0.52, stars: 0.35
+      },
+      morning: {
+        top: 0x3b8beb, horizon: 0xffd7a8, bottom: 0x7099b8,
+        fog: 0x9ec0d9, hemi: 1.35, dir: 2.2, bloom: 0.28, stars: 0.0
+      }
+    };
+
+    function setMood(name) {
+      currentMood = name;
+      const m = moods[name];
+      skyUniforms.topColor.value.setHex(m.top);
+      skyUniforms.horizonColor.value.setHex(m.horizon);
+      skyUniforms.bottomColor.value.setHex(m.bottom);
+      scene.fog.color.setHex(m.fog);
+      hemiLight.intensity = m.hemi;
+      dirLight.intensity = m.dir;
+      bloomPass.strength = m.bloom;
+      starMat.opacity = m.stars;
+    }
+
+    // Bind camera buttons
+    document.querySelectorAll('[data-cam]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-cam]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const key = btn.dataset.cam;
+        targetCamPos = camPresets[key].pos.clone();
+        targetLookAt = camPresets[key].target.clone();
+        explodeTarget = key === 'explode' ? 1 : 0;
+      });
+    });
+
+    // Bind mood buttons
+    document.querySelectorAll('[data-mood]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-mood]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        setMood(btn.dataset.mood);
+      });
+    });
+
+    // Fireworks & Audio & HUD buttons
+    document.getElementById('btnFireworks').addEventListener('click', () => launchSalvo(5));
+    document.getElementById('btnAudio').addEventListener('click', toggleMusic);
+
+    const topBanner = document.getElementById('topBanner');
+    const hudDock = document.getElementById('hudDock');
+    const btnRestoreHud = document.getElementById('btnRestoreHud');
+
+    document.getElementById('btnHideHud').addEventListener('click', () => {
+      topBanner.classList.add('hidden-hud');
+      hudDock.classList.add('hidden-hud');
+      btnRestoreHud.classList.add('visible');
+    });
+
+    btnRestoreHud.addEventListener('click', () => {
+      topBanner.classList.remove('hidden-hud');
+      hudDock.classList.remove('hidden-hud');
+      btnRestoreHud.classList.remove('visible');
+    });
+
+    // Lucky Envelope Modal (Lì Xì 2027)
+    const wishes2027 = [
+      'Chúc mừng năm mới Đinh Mùi 2027! Chúc bạn sức khỏe dồi dào, vạn sự như ý, tài lộc đầy nhà.',
+      'Xuân 2027 rực rỡ! Chúc công việc hanh thông, sự nghiệp thăng hoa, tiền vào như nước.',
+      'Năm mới Đinh Mùi an khang thịnh vượng, gia đạo bình an, niềm vui ngập tràn mỗi ngày!',
+      'Chúc bạn năm 2027 bứt phá ngoạn mục, mọi ước mơ đều thành hiện thực và luôn hạnh phúc!',
+      'Tân niên đại cát! Chúc năm mới tấn tài tấn lộc, vạn điều may mắn, trăm sự bình an.'
+    ];
+    const lixiModal = document.getElementById('lixiModal');
+    const lixiWishText = document.getElementById('lixiWishText');
+    const lixiLuckyNum = document.getElementById('lixiLuckyNum');
+
+    function openLixi() {
+      const wish = wishes2027[Math.floor(Math.random() * wishes2027.length)];
+      const lucky = [68, 86, 88, 99, 27, 79, 39][Math.floor(Math.random() * 7)];
+      lixiWishText.textContent = wish;
+      lixiLuckyNum.textContent = `✨ Con số may mắn 2027: ${lucky}`;
+      lixiModal.classList.add('open');
+      launchSalvo(3);
+    }
+
+    document.getElementById('btnLixi').addEventListener('click', openLixi);
+    document.getElementById('btnNewWish').addEventListener('click', openLixi);
+    document.getElementById('btnCloseLixi').addEventListener('click', () => lixiModal.classList.remove('open'));
+    lixiModal.addEventListener('click', (e) => {
+      if (e.target === lixiModal) lixiModal.classList.remove('open');
+    });
+
+    // Cancel camera tween if user drags manually
+    controls.addEventListener('start', () => {
+      targetCamPos = null;
+      targetLookAt = null;
+    });
+
+    // =========================================================================
+    // 15. ANIMATION LOOP
+    // =========================================================================
+    const clock = new THREE.Clock();
+    let autoFwTimer = 0;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.getElapsedTime();
+
+      // Smooth camera transition
+      if (targetCamPos && targetLookAt) {
+        camera.position.lerp(targetCamPos, 0.06);
+        controls.target.lerp(targetLookAt, 0.06);
+        if (camera.position.distanceTo(targetCamPos) < 0.08) {
+          targetCamPos = null;
+          targetLookAt = null;
+        }
+      }
+
+      // Smooth Explode / Tách lớp animation
+      explodeFactor += (explodeTarget - explodeFactor) * 0.07;
+      layers.courtyard.position.y = -explodeFactor * 0.8;
+      layers.gate.position.set(0, explodeFactor * 2.2, -explodeFactor * 2.5);
+      layers.goat.position.y = explodeFactor * 3.4;
+      layers.trees.position.y = explodeFactor * 1.4;
+      layers.table.position.set(0, explodeFactor * 1.1, explodeFactor * 2.2);
+
+      // Rotate golden halo & gently bob the finial
+      haloRing.rotation.z = t * 0.45;
+      haloInner.rotation.z = -t * 0.65;
+      finial.rotation.y = t * 1.2;
+
+      // Sway hanging gate lanterns
+      swayingLanterns.forEach(item => {
+        item.pivot.rotation.z = Math.sin(t * 2.1 + item.phase) * 0.09;
+      });
+
+      // Drift floating lotus lanterns on water
+      lotusLanterns.forEach(l => {
+        l.angle += l.speed * dt;
+        l.mesh.position.x = Math.cos(l.angle) * l.radius;
+        l.mesh.position.z = Math.sin(l.angle) * l.radius;
+        l.mesh.position.y = -0.3 + Math.sin(t * 2.2 + l.phase) * 0.05;
+      });
+
+      // Rise sky lanterns
+      skyLanterns.forEach(s => {
+        s.mesh.position.y += s.speed * dt;
+        s.mesh.position.x += Math.sin(t + s.phase) * 0.008;
+        if (s.mesh.position.y > 28) s.mesh.position.y = 2.0;
+      });
+
+      // Fall Mai & Đào petals
+      const pAttr = petalGeo.attributes.position;
+      for (let i = 0; i < petalCount; i++) {
+        let px = pAttr.getX(i) + Math.sin(t * 1.4 + petalVel[i].phase) * 0.015;
+        let py = pAttr.getY(i) - petalVel[i].y * dt;
+        let pz = pAttr.getZ(i) + Math.cos(t * 1.1 + petalVel[i].phase) * 0.012;
+        if (py < 0.6) {
+          py = 9.5 + Math.random() * 3;
+          px = (Math.random() - 0.5) * 18;
+          pz = (Math.random() - 0.5) * 16;
+        }
+        pAttr.setXYZ(i, px, py, pz);
+      }
+      pAttr.needsUpdate = true;
+
+      // Update 3D Fireworks
+      for (let i = fireworks.length - 1; i >= 0; i--) {
+        const fw = fireworks[i];
+        fw.life -= dt * 0.72;
+        const posAttr = fw.pts.geometry.attributes.position;
+        for (let j = 0; j < fw.velocities.length; j++) {
+          const v = fw.velocities[j];
+          v.y -= 3.6 * dt; // gravity
+          v.multiplyScalar(0.985); // air drag
+          posAttr.setXYZ(
+            j,
+            posAttr.getX(j) + v.x * dt,
+            posAttr.getY(j) + v.y * dt,
+            posAttr.getZ(j) + v.z * dt
+          );
+        }
+        posAttr.needsUpdate = true;
+        fw.pts.material.opacity = Math.max(0, fw.life);
+        if (fw.life <= 0) {
+          scene.remove(fw.pts);
+          fw.pts.geometry.dispose();
+          fw.pts.material.dispose();
+          fireworks.splice(i, 1);
+        }
+      }
+
+      // Automatic fireworks on Đêm Giao Thừa
+      if (currentMood === 'night') {
+        autoFwTimer += dt;
+        if (autoFwTimer > 2.2) {
+          autoFwTimer = 0;
+          launchFirework((Math.random() - 0.5) * 20, 11 + Math.random() * 7, -8 - Math.random() * 12);
+        }
+      }
+
+      controls.update();
+      composer.render();
+    }
+
+    // Resize handler
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      composer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Launch an initial celebratory salvo on load
+    window.onload = () => {
+      setTimeout(() => launchSalvo(3), 500);
+      animate();
+    };
+  </script>
+</body>
+</html>
